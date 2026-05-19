@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - SVPX</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Particle Background -->
+    <canvas id="particles"></canvas>
+
+    <!-- Admin Login -->
+    <div class="admin-login">
+        <form class="login-form" id="admin-login-form">
+            <h2>ADMIN ACCESS</h2>
+            <div class="form-group">
+                <label for="password">ACCESS CODE</label>
+                <input type="password" id="password" required placeholder="Enter admin password">
+            </div>
+            <button type="submit" class="cta-button" style="width: 100%;">AUTHENTICATE</button>
+            <p style="text-align: center; margin-top: 1rem; color: var(--text-secondary); font-size: 0.8rem;">
+                Default password: admin123
+            </p>
+        </form>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script>
+        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const correctPassword = localStorage.getItem('admin_password') || 'admin123';
+            
+            if (password === correctPassword) {
+                sessionStorage.setItem('admin_authenticated', 'true');
+                Notifications.show('Access granted. Redirecting...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            } else {
+                Notifications.show('Access denied. Invalid credentials.', 'error');
+            }
+        });
+
+        // Check if already authenticated
+        if (sessionStorage.getItem('admin_authenticated') === 'true') {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>
