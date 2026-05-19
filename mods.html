@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mods - SVPX Community</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div>
+            <div class="terminal-text">Loading Mods Database...</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particle Background -->
+    <canvas id="particles"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">SVPX</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mods.html">Mods</a></li>
+                <li><a href="premium.html">Premium</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="hero" style="min-height: 50vh; padding-top: 8rem;">
+        <h1 class="hero-title" style="font-size: 3rem;">MODS DATABASE</h1>
+        <p class="hero-subtitle">Browse our collection of CLEO, MoonLoader, and SA-MP tools</p>
+    </section>
+
+    <!-- Search & Filter -->
+    <div class="search-filter">
+        <input type="text" id="search-input" class="search-input" placeholder="Search mods...">
+        <select id="category-filter" class="filter-select">
+            <option value="all">All Categories</option>
+            <option value="cleo">CLEO Scripts</option>
+            <option value="moonloader">MoonLoader Scripts</option>
+            <option value="samp">SA-MP Tools</option>
+            <option value="python">Python Utilities</option>
+        </select>
+    </div>
+
+    <!-- Mods Grid -->
+    <section class="featured-section">
+        <div class="mods-grid" id="mods-container">
+            <!-- Mods rendered by JS -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">&copy; 2024 <span>SVPX Community</span>. All rights reserved.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

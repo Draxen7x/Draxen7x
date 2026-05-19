@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - SVPX Community</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div>
+            <div class="terminal-text">Establishing Connection...</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particle Background -->
+    <canvas id="particles"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">SVPX</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mods.html">Mods</a></li>
+                <li><a href="premium.html">Premium</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="hero" style="min-height: 50vh; padding-top: 8rem;">
+        <h1 class="hero-title" style="font-size: 3rem;">CONTACT</h1>
+        <p class="hero-subtitle">Get in touch with the SVPX team</p>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="featured-section">
+        <form class="contact-form" id="contact-form">
+            <div class="form-group">
+                <label for="name">USERNAME / HANDLE</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your username">
+            </div>
+
+            <div class="form-group">
+                <label for="email">EMAIL ADDRESS</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label for="subject">SUBJECT</label>
+                <input type="text" id="subject" name="subject" required placeholder="What is this about?">
+            </div>
+
+            <div class="form-group">
+                <label for="message">MESSAGE</label>
+                <textarea id="message" name="message" required placeholder="Type your message..."></textarea>
+            </div>
+
+            <button type="submit" class="cta-button" style="width: 100%;">SEND MESSAGE</button>
+        </form>
+    </section>
+
+    <!-- Contact Info -->
+    <section class="featured-section">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" style="font-size: 2rem;">📧</div>
+                <div class="stat-label">support@svpx.com</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="font-size: 2rem;">💬</div>
+                <div class="stat-label">Discord Support</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="font-size: 2rem;">⚡</div>
+                <div class="stat-label">24-48h Response</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">&copy; 2024 <span>SVPX Community</span>. All rights reserved.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value,
+                date: new Date().toISOString()
+            };
+
+            // Store in localStorage (frontend only)
+            const contacts = DataStore.get('contacts', []);
+            contacts.push(formData);
+            DataStore.set('contacts', contacts);
+
+            Notifications.show('Message sent successfully! We will respond within 24-48 hours.', 'success');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SVPX</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Particle Background -->
+    <canvas id="particles"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="logo">SVPX ADMIN</a>
+            <button onclick="logout()" class="action-btn">LOGOUT</button>
+        </div>
+    </nav>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <a href="#dashboard" class="sidebar-link active" onclick="showSection('dashboard')">DASHBOARD</a>
+            <a href="#mods" class="sidebar-link" onclick="showSection('mods')">MANAGE MODS</a>
+            <a href="#add-mod" class="sidebar-link" onclick="showSection('add-mod')">ADD NEW MOD</a>
+            <a href="#stats" class="sidebar-link" onclick="showSection('stats')">STATISTICS</a>
+            <a href="#settings" class="sidebar-link" onclick="showSection('settings')">SETTINGS</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="admin-section">
+                <div class="admin-header">
+                    <h2 style="color: var(--primary-color); text-shadow: var(--neon-glow);">DASHBOARD OVERVIEW</h2>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number" id="dash-mods">0</div>
+                        <div class="stat-label">Total Mods</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="dash-downloads">0</div>
+                        <div class="stat-label">Total Downloads</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="dash-users">0</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                </div>
+
+                <div class="admin-card" style="margin-top: 2rem;">
+                    <h3>QUICK ACTIONS</h3>
+                    <button class="action-btn" onclick="showSection('add-mod')">+ Add New Mod</button>
+                    <button class="action-btn" onclick="refreshData()">Refresh Data</button>
+                </div>
+            </section>
+
+            <!-- Manage Mods Section -->
+            <section id="mods-section" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h2 style="color: var(--primary-color); text-shadow: var(--neon-glow);">MANAGE MODS</h2>
+                </div>
+
+                <div class="admin-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Premium</th>
+                                <th>Downloads</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mods-table-body">
+                            <!-- Mods rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Add Mod Section -->
+            <section id="add-mod-section" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h2 style="color: var(--primary-color); text-shadow: var(--neon-glow);">ADD NEW MOD</h2>
+                </div>
+
+                <div class="admin-card">
+                    <form id="add-mod-form">
+                        <div class="form-group">
+                            <label for="mod-title">TITLE</label>
+                            <input type="text" id="mod-title" required placeholder="Enter mod title">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mod-category">CATEGORY</label>
+                            <select id="mod-category" class="filter-select" style="width: 100%;">
+                                <option value="cleo">CLEO Scripts</option>
+                                <option value="moonloader">MoonLoader Scripts</option>
+                                <option value="samp">SA-MP Tools</option>
+                                <option value="python">Python Utilities</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mod-description">DESCRIPTION</label>
+                            <textarea id="mod-description" required placeholder="Enter mod description" style="min-height: 100px;"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mod-download-url">DOWNLOAD URL</label>
+                            <input type="url" id="mod-download-url" placeholder="https://...">
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="mod-premium" style="width: auto;"> Premium Only
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mod-images">IMAGES (Max 10)</label>
+                            <input type="file" id="mod-images" multiple accept="image/*" onchange="handleImageUpload(event)">
+                            <div class="image-upload-preview" id="image-preview-container"></div>
+                        </div>
+
+                        <button type="submit" class="cta-button">ADD MOD</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section id="stats-section" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h2 style="color: var(--primary-color); text-shadow: var(--neon-glow);">STATISTICS</h2>
+                </div>
+
+                <div class="admin-card">
+                    <h3>UPDATE STATS</h3>
+                    <form id="update-stats-form">
+                        <div class="form-group">
+                            <label for="stat-downloads-input">Total Downloads</label>
+                            <input type="number" id="stat-downloads-input" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="stat-users-input">Active Users</label>
+                            <input type="number" id="stat-users-input" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="stat-tools-input">Available Tools</label>
+                            <input type="number" id="stat-tools-input" value="0">
+                        </div>
+                        <button type="submit" class="cta-button">UPDATE STATS</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h2 style="color: var(--primary-color); text-shadow: var(--neon-glow);">SITE SETTINGS</h2>
+                </div>
+
+                <div class="admin-card">
+                    <h3>GENERAL SETTINGS</h3>
+                    <form id="settings-form">
+                        <div class="form-group">
+                            <label for="setting-title">Site Title</label>
+                            <input type="text" id="setting-title" value="SVPX Community">
+                        </div>
+                        <div class="form-group">
+                            <label for="setting-logo">Logo Text</label>
+                            <input type="text" id="setting-logo" value="SVPX">
+                        </div>
+                        <div class="form-group">
+                            <label for="setting-discord">Discord Link</label>
+                            <input type="url" id="setting-discord" value="https://discord.gg/svpx">
+                        </div>
+                        <div class="form-group">
+                            <label for="setting-password">Admin Password</label>
+                            <input type="password" id="setting-password" placeholder="Change admin password">
+                        </div>
+                        <button type="submit" class="cta-button">SAVE SETTINGS</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>
